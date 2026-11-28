@@ -1,0 +1,4 @@
+Step,Test_Cohort,Model,Path,Observed_Specificity,False_Positive_Rate
+4,French Non-exposed Controls (N = 370),Logistic Regression,W50 + W30 + W36 + W01,1,0
+4,French Non-exposed Controls (N = 370),Decision Tree,W47 + W50 + WxE + W60,0.988,0.01200000000000001
+4,French Non-exposed Controls (N = 370),Random Forest,W50 + W30 + W41 + W01,1,0

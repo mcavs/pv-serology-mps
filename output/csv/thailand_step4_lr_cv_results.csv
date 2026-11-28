@@ -1,0 +1,5 @@
+path_id,depth,features,auc,sensitivity,specificity,Step_1,Step_2,Step_3,Step_4
+2,4,W50 + W01 + W09 + WxE,0.8766,0.7887,0.8839,W50,W01,W09,WxE
+3,4,W50 + W01 + W17 + WxB,0.8619,0.8169,0.8232,W50,W01,W17,WxB
+1,4,W50 + W01 + W09 + W15,0.8598,0.8451,0.807,W50,W01,W09,W15
+4,4,W50 + W01 + W17 + W03,0.8446,0.8028,0.8704,W50,W01,W17,W03

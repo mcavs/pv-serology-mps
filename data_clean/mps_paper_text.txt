@@ -1,0 +1,529 @@
+
+=== Page 1 ===
+Contents lists available at ScienceDirect
+Sleep Health: Journal of the Na tional Sleep F oundation
+journal homepage: www.sleephealthjournal.org
+Considering count erfactual pr ediction models in sleep r esear ch:  
+A demonstr ation of incident strok e pr ediction in an observ ational  
+cohort study
+Lucas Mentch , PhD 
+a
+, Ale xander Dukart , MA 
+a
+, Ry an Cecil , MA 
+a
+, Br adley Wheeler , PhD 
+b
+,  
+Daniel J. Buys se , PhD 
+c
+, Mered ith L. W allace , PhD 
+c ,
+⁎
+a 
+Department of Statistics, Univ ersity of Pittsburgh, Pittsburgh, Pennsy lv ania, United States 
+b 
+Department of Computer Science, Univ ersity of Pittsburgh, Pittsburgh, Pennsy lv ania, United States 
+c 
+Department of Psyc hiatry , Univ ersity of Pittsburgh, Pittsburgh, Pennsy lv ania, United States 
+article info
+Article history : 
+R eceiv ed 20 March 2026 
+R eceiv ed in revis ed form 29 A ugust 2026 
+Acce pted 1 8 Sept ember 2026
+K eyword s: 
+Machine learning 
+Scre ening 
+Risk prediction 
+Variable importance 
+Sleep
+ABSTRACT
+Objectiv e: Data-driv en risk pr ediction algorithms are increasingl y common. How ever , studies suggesting 
+that a single set of v ariables are most “important” within a giv en risk pr ediction model ignore the r eality 
+that o ther eq ually useful models containing entirel y different features may e xist. W e aim to use a nov el 
+approach (Model Path Selection) to demonstrat e that, for an y giv en health outcome, there are likely man y 
+compara ble counterfactual models including different sets of v ariables. W e focus on incident stroke as a 
+scientifically meaningful outcome to mot iv ate this demonstration.
+Methods: Model Path Selection uses an ite rati ve model-building procedur e to illustrat e a set of counter -
+factual prediction models (“paths”). W e applied Model Path Selection to Sleep Heart Health St udy data ( N = 
+4,5 1 2 adults) to pr edict 5-y ear incident stroke, considering 30 features comprising demographics, self- 
+r eported and measured medical risk factors, poly somnograph y , and self-report ed sleep. Area U nder the 
+Curve w as estimated for each resulting path based on 1 0-fold cross-v alidation.
+Results : Model Path Selection identified 6 1 uniq ue counterfactual models. 1 3 of these achieved Area Und er 
+the Curves between 0.81 and 0.82. Area U nder the Curves of the remaining models rang ed from 0.53 to 0 . 6 8 
+(median 0 . 6 1). All 1 3 top models included age plus v arious combinations of other features (poly -
+somnogr aph y indices, body mass inde x, and/or the Short Form 36 mental and ph ysical component scores).
+Conclusions: Model Path Selection can illuminate counterfactual pr ediction models, differ entiate features 
+that may be uniq uely predicti ve from those that can be sw apped out with other features, enhance re -
+pr oducibility , inform the design of clinically practical predicti ve tools, and sugges t sleep-relat ed risk factors 
+to be targ eted for health promo tion.
+© 2026 The A uthor(s). Published by Elsevier Inc. on behalf of National Sleep Foundation. This is an open 
+access article under the CC B Y -NC-ND license ( http://creati vecommons.org/licenses/b y-nc-nd/4.0/ ).
+Intro duction
+R ecent decades ha ve seen an un precedent ed gro wth in the size 
+and comple xity of health-relat ed data, spurring incr eased use of 
+v ariable selection algorith ms and other modern machine learning 
+(ML) tools to identify risk factors for health outcomes. How ever , this 
+e xpansion has amplified a problematic misunderstanding: that the 
+re sulting models are uniquely opt imal and the features utilized 
+within are uniquely pr edictiv e. Though often left implicit, this faulty 
+notion is nevertheless baked into scientific interpr etation and dis -
+cussion. It ignores the counterfactual notion that o ther useful pre -
+diction models—po tentiall y of differen t forms and containing 
+different features—ma y not only e xist but also may identify at-risk 
+individuals with similar accuracy and with less burden and cost to 
+the patient and health care syst em.
+The concept of the “lack of uniq ueness” of predicti ve models has 
+been previousl y discussed in statistical and ML liter ature,
+1–4
+but is 
+rar ely addressed in modern applied scientific lit eratur e. Indeed, the 
+v ast ma jority of the modern applied scientific liter ature utilizing 
+data-driv en pr ediction models demonstra tes that certain features 
+can be used for accura te modeling but fails to addres s whether such 
+features are needed for accurat e modeling. F ailing to account for 
+counterfactual pr ediction models when identifying risk factors is not 
+Sleep Health: Journal of the National Sleep Foundation xxx (xxxx) xxx–xxx
+https:/ /doi.org/1 0. 1 0 1 6/j.sleh.2026.09.0 1 4 
+235 2-7 2 1 8/© 2026 The A uthor(s). Published by Elsevier Inc. on behalf of National Sleep Foundation. This is an open access article under the CC B Y -NC-ND license ( http:// 
+creati vecommons.org/licenses/b y-nc-nd/4.0/ ). 
+⁎ 
+Corresponding author: Meredith L. W allace, PhD, Un iv ersity of Pittsburgh, 380 0 
+O’Hara S treet, Pittsburgh, P A 1 52 1 3, U nited S tates.
+E-mail address: lotzmj@upmc.edu (M.L. W allace).
+=== Page 2 ===
+mere ly a pedantic issue of proper interpr etation; there are pot en -
+tiall y serious concerns about inadvert ently misrepr esenting or mis -
+understanding statistical models as uniq ue. Suppose, for e xample, 
+that a new piece of medical technolog y is devel oped that allow s 
+re searchers to e xtract informativ e biomarkers from blood samples, 
+and that these biomarkers can predict health risk. Before advising on 
+the use of blood samples for this purpose, w e must first ack now l -
+edge that this model may not be uniq ue. Even in scenarios where a 
+po tential pool of features are already readil y a v ailable, Model Path 
+Selection (MPS) can still pr ovide useful insights because it can giv e 
+pr actitioners feedback on which features can be collected tog ether to 
+yield an accurat e model.
+S troke prediction is a scientifically meaningful outcome for 
+which the consideration of counterfac tual pr ediction models is 
+highl y re lev ant. Among older adults, stroke is common, often fatal, 
+and a leading cause of disability and hospitalization.
+5,6
+While there 
+are man y well-established risk factors (e.g., age, diastolic blood 
+pr essure, smoking, h ypertension), numerou s recent studies ha ve 
+also identified more nov el stroke risk factors, for e xample, oral an -
+ticoagulant discontinuation,
+7
+triptan initiation,
+8
+poly somnograph y - 
+deri ved sleep arch itectur e and sleep-disor dered breathing features,
+9
+cannabis use,
+1 0
+ICD-1 0 codes,
+1 1
+inflammation and fibrinogen.
+1 2
+Ho wev er , these studies did not test the same sets of pr edictors, nor 
+w ould it ha ve been possible to do so giv en the re ality that an y one 
+data set cannot possibly incorporat e all plausible predict ors. In the 
+w ake of all these models and suggest ed risk factors, how do w e 
+make sense of which ones are actually needed for stroke risk pre -
+diction versus which are simply useful (and thus re placeable) for 
+str oke risk prediction?
+In the pr esent study , we aim to use a recentl y developed ap -
+pr oach called Model Path Selection (MPS) to demonstrat e the e x -
+iste nce of man y comparabl y performant models for stroke. T o 
+accomplish this, we build on our prior wor k inv estigating the role of 
+PSG for incident stroke pr ediction in the Sleep Heart Health S tudy 
+(SHHS) using a nov el machine learning algorithm.
+9
+MPS details
+MPS can be used with an y model class (e.g., random forests, 
+linear models, neural networ ks). Once the desired model class is 
+selecte d and an y necessary restrictions on that class are in place, the 
+pr ocedure starts by dra wing sever al resamples of the original data 
+set and, on each re sample, identifying the best feature to put in the 
+model first. No te that “best” here can be defined how ever the user 
+pr efers, though this is gener ally defined as the feature that mini -
+mizes some error or loss metric (e.g., mean sq uared error loss). After 
+completing this, each feature now has an associated count v alue, 
+corr esponding to the number of times that feature w as identified as 
+the best feature for inclusion across all resampled data sets.
+At this point, if the goal wer e to identify only a single model (i.e., 
+the goal of most conv entional statistical approache s), the natural 
+course might be to re tain whichever feature w as selecte d most often, 
+and then select the ne xt best feature for inclusion according to the 
+same pr ocedure. Indeed, if we wer e to take 1 0 0 0 resamples and one 
+particular feature w as selected 995 times, then it would seem ap -
+parent that this feature and only this feature should be added to the 
+model. How ever , what if two features wer e each chosen 50 0 times, 
+or three features each wer e chosen 330 times? In such cases, no 
+single feature is chosen significantly more of ten than all others. 
+Rather , there are multiple features chosen freq uently , and among 
+those highly selected features, none is selected significantly more 
+often than another . When this occurs, the MPS pr ocedure creat es a 
+new po tential model or “path” for each such feature.
+The key technical challenge with such a procedur e is dete rmining 
+which features should belong to that top group. While this selection 
+criteria can be alte red, the original procedur e introduced by Kissel 
+and Mentch
+1
+allow s one to specify a desired probability P such that 
+the “true” most predicti ve feature set is selected within the set at 
+each step with proba bility of at least P. Once this probability level (or 
+alternati ve selection criteria) is specified, the abov e procedur e can 
+be repeat ed in identical fashion for each of the models new l y gen -
+erat ed at each step in the proced ure. A dditional technical details on 
+the MPS procedur e are published elsewher e.
+1
+MPS output is a highly intuitiv e graphical figure illustrating the 
+flow of features selected within and across paths. Counting the 
+number of paths tells us the number of uniq ue models selected by 
+the MPS procedur e. S tarting at the top of the graph, each step down 
+corresponds to a further step in the forw ard selection proce dure. 
+Thus, it is re adily apparent which features wer e selecte d first, 
+second, and so on. It is also possible for the same combination of 
+features to be selected across multiple paths, but in different orde rs. 
+MPS output also allow s the user to distinguish features with more 
+unique predicti ve abilities from those that could be “sw apped out” 
+for o ther features without a not able drop in performance. No te that 
+such features appearing in the same stage need not be correlat ed or 
+otherwise associated with each other ; features appearing tog ether 
+indicate only that they contribut e eq ually v aluable signal and not 
+necessarily the same signal. One straightforw ard w a y to garner even 
+more information is to color -code the nodes corr esponding to user - 
+specified groups such as measurement modality (e.g., self-report, 
+PSG, etc.) or data type (e.g., binary features, features req uiring im -
+putation, trans formed features, etc.). Such color coding allow s the 
+user to immediatel y identify those models that are not only optimal 
+but also clinically pr actical, for e xample, models re q uiring only 
+features that are easy and ine xpensiv e to collect.
+Illustration of MPS for stroke prediction in SHHS
+Study samp le and selection of fe atures for inclusion in MPS
+SHHS is a prospecti ve community-based multicenter cohort 
+study that is publicly a v ailable as a de-identified data set.
+1 3
+Between 
+What was known 
+Many studies use predictive modeling to demonstrate that sleep features can be useful for identifying people at risk for various 
+health outcomes, such as incident stroke. However, a plethora of stroke risk prediction algorithms exist based on different feature sets 
+and different underlying assumptions. This leads to uncertainty regarding which types of measures are actually needed for accurate 
+risk prediction. 
+What this study adds 
+We applied a novel methodological approach, Model Path Selection, to Sleep Heart Health Study data to predict 5-year incident 
+stroke. Our findings demonstrate that there are multiple different plausible sets of features that can be used to predict stroke (e.g., with 
+or without polysomnography), each with similarly good performance. Acknowledging the space of counterfactual prediction models 
+can suggest both sleep and non-sleep risk factors that are informative for health outcomes and may ultimately aid in the design of 
+clinically practical predictive tools. 
+L. Mentch et al. Sleep Health: Journal of the National Sleep Fo undation xxx (xxxx) xxx–xxx
+2
+=== Page 3 ===
+1 995 and 1 998, participants aged ≥40 wer e recruit ed from sever al 
+e xisting cohorts and underwen t in-home PSG, thus building on the 
+foundation of data alr eady being collect ed. For comparabilit y , the 
+curr ent analytic sample is based on our prior analy sis of 45 1 2 SHHS 
+adults without prior stroke , of which N = 1 24 (2.7%) participants had 
+incident stroke (hemorrhagic or ischemic) within 5 y ears.
+9
+Although our prior wor k used 1 5 7 features, the set of counter -
+factual models considering all 1 5 7 of these features would likely be 
+e x ceedingly large—and thus not computationally feasible. Therefor e, 
+w e demonstrat e the phenomenon of counterfactual prediction 
+models using a subset of only 30 features. This subset of features, 
+selecte d based on prior clinical and empirical evidence as pr edictors 
+of stroke,
+9, 1 4–1 7
+is detailed in T able 1 . Fe atures wer e conceptual ly 
+gr ouped into 5 data types: demographics, self-report ed medical risk 
+fact ors, measured medical risk fact ors, PSG and self-report ed sleep.
+S tatistical analysis
+Giv en our primary goal to demonstrat e MPS in an interpr etable 
+w a y (rather than to develop an optimall y pr edictiv e model), we ran 
+MPS with a logistic model, with P = .50 and allowi ng a depth of 3 
+features in each path. These settings allow ed us to rigor ously de -
+monstrat e MPS without a high degree of computational e xpense. 
+R epeated 1 0-fold cross-v alidation w as used to estimate the area 
+under the recei ver operating curve (A UC), sensitivity and specificity 
+of each path for incident stroke prediction. After obtaining re sults, 
+we plott ed the final sets of models using an alluvial plot to display 
+the flo w of v ariables selecte d in each level across paths, with con -
+nections color coded by the A UC of that path. See https://gi -
+thub.com/nkissel/MPS for R code to fit the MPS model. Cross- 
+v alidation w as performed using the carat packag e
+1 8
+and figures wer e 
+gener ated using ggplot2
+1 9
+and ggalluvial
+20
+pac kages. R version 4.5.0 
+w as used for all analy ses. This secondary analy sis w as appro ved and 
+considered e x empt by the U niv ersity of Pittsburgh Institutional R e -
+view Board (S TUD Y2 1 0 1 0 1 7 4).
+Results
+As shown in Fig. 1 , MPS identified 6 1 paths of 3 features each. 
+Acr oss these paths, only 8 features out of the possible 30 features 
+wer e selected by MPS. These 8 features repr esent 4 v ariable types: 
+demographics (age ), PSG (sleep efficiency [SE]; % of sleep time in 
+Rapid Ey e Mov ement [%REM]; Apnea Hypopnea Inde x [AHI]; % of 
+sleep time in S tage 3-4 Sleep [%S tage 3/4]; and % of sleep time with 
+o xy gen saturat ion < 90 [T90]) self-r eported medical risk factors (SF- 
+36 mental [SF-MCS] and ph ysical [SF-PCS] component scor es) and 
+measured medical risk factor s (BMI). No self-r eported sleep features 
+wer e selecte d.
+The A UCs of the 6 1 paths rang ed from 0.53 to 0.82 (median = 
+0.62). Thirteen of the 6 1 paths had A UCs of 0.81 to 0.82 while the 
+remaining 48 sets had A UCs from 0.53 to 0.68. In o ther wor ds, we 
+could e xpect an y of the top 1 3 paths to correctl y discriminate be -
+tween 2 randoml y selecte d participants (one with future stroke and 
+one without) between 81% and 82% of the time, assuming the par -
+ticipants wer e selected from a sample similar to SHHS. A cross all 6 1 
+paths, we observ ed very high sensitivity (median > 0.99) but es -
+sentially no specificity (median < 0.0 1); thus, the models could 
+identify nearl y all true positiv es but at the cost of an e xtremel y high 
+rat e of false negativ es; this is likely a result of the relati vel y low rat e 
+of incident stroke (2.7%).
+The A UC-defined shading on the connecting paths in Fig. 1 il -
+lustrat es that all 1 3 top paths (i.e., those with A UCs of 0.81-0.82) 
+include age as the third selecte d feature; none of the o ther paths 
+with low er A UCs include age. This finding suggests that age is 
+needed for optimal predicti ve performance within the set of models 
+we developed. The other 7 selected features appear to be useful for 
+prediction but not uniq uel y needed. For e xample, Pat h 2 req uires age 
+and 2 PSG features (SE and %S tag e 3-4 sleep) while Path 5 req uires 
+age, BMI and SF-PCS (i.e., no PSG features needed).
+Discussion
+When standard v ariable selection or ML algo rithms ar e used, a 
+single set of features ma y be implicitl y int erpret ed as being uniquely 
+important. How ever , there can be man y eq ually good predicti ve 
+models that e xist. W e demonstrat ed this phenomenon by applying a 
+nov el iter ativ e model-building approach (MPS) t o SHHS data to pre -
+dict incident stroke. W e identified 1 3 “top-performing” paths for 
+stroke prediction, each including 3 features, and all with A UCs be -
+tween 0.81 and 0.82. Age w as included in all 1 3 “top-performing” 
+paths. The other selecte d featur es within each path (i.e., the 2 featur es 
+selected in addition to age) included v arious combinations of PSG 
+features, BMI, and SF-36 medical and ph ysical component scores .
+Despite the v alue of these findings for demonstrating the coun -
+terfactual space of predicti ve models, we must be careful not t o ov er - 
+interpr et. W e considered only logistic models and a pool 30 possible 
+features. Despite g ood A UC v alues, model specificity w as e xtremel y 
+T able 1 
+Sample characte ristics from the Sleep Heart Health study 
+Feature Mean 
+(standard 
+deviation) 
+or %(N)
+a
+N umber of 
+times selected 
+across paths
+Demogr aphics
+Age 63.29 (1 0.86) 1 3
+Female 54.50% (2459) 0
+College education 35.0 1% (1 580) 0
+Marital status 0
+Married 80.63% (3638)
+Widowe d 8.05% (363)
+Divo rced/Separ ated 7 .62% (34 4)
+Neve r married 2.93% (1 32)
+Un known/R efused 0.78% (35)
+Race 0
+White 87 .4 1% (3499)
+Black 6.4 1% (289)
+No t White or Black 6. 1 8% (7 24)
+Hispanic Ethnicity 4.79% (2 1 6) 0
+Self-reported medical risk fa ctors
+Diabetes 6.52% (294) 0
+Myocar dial infarction 5.67% (256) 0
+Heart failure 1 .33% (60) 0
+Hypertension 32. 1 6% (1 45 1) 0
+Angina 7 .03% (3 1 7) 0
+Coronary bypass 3.3 7% (1 52) 0
+Pacemaker 0.82% (3 7) 0
+Other heart surgery 2.35% (1 06) 0
+36-Item Short Form Mental Component Score 53.6 1 (7 .64) 24
+36-Item Short Form Ph ysical Component Score 4 7 .65 (9.2 7) 1 3
+Measured medical risk factors
+Body Mass Index 28.3 1 (5.04) 29
+Systol ic blood pressur e 1 25.07 (1 8. 1 9) 0
+Cholesterol 206 .9 7 (36.9 1) 0
+Polysomnogr aphy
+Sleep efficiency 83. 1 7 (1 0. 1 4) 38
+% Time in Rapid Ey e Move ment (REM) 1 9.87 (6.20) 22
+% Time with o xy gen saturation  <  90% (T90) 3.30 (1 0.0 0) 8
+% Time in S tage 3-4 sleep 1 8.09 (1 1 .55) 8
+Apnea-Hypopnea Index (AHI) 8.38 (1 1 .96) 28
+Self-reported sleep
+Epworth Sleepiness Scale 7 .67 (4.28) 0
+F req uency of difficulties resuming sleep
+b
+2.69 (1 .02) 0
+F req uency of difficulties with earl y a w akenings
+b
+2.53 (1 .05) 0
+W eekend sleep duration (h) 7 .46 (1 .25) 0
+W eekday sleep duration (h) 7 .08 (1 . 1 6) 0
+All features wer e considered as predict ors in the Model Path Selection algorith m.
+a
+As detailed previou sly
+3
+, features with < 20% missing data wer e imputed.
+b
+1 = Nev er to 5 = almost alw ay s.
+L. Mentch et al. Sleep Health: Journal of the National Sleep Fo undation xxx (xxxx) xxx–xxx
+3
+=== Page 4 ===
+lo w , limiting the practical clinical implications of an y of the models 
+sugg ested here. Fut ure wor k aimed at developing a more clinically 
+useful model could employ cro ss-v alidation to identify the optimal 
+number of features within each path (e.g., as a h yperparamet er) ra -
+ther than fixing the number at 3 features; select from a larger pool of 
+featur es; and use more sophisticated ML appr oaches that incorporat e 
+mor e comple x inte ractions (e.g., random forests). External v alidation 
+will also be re q uired t o mov e t ow ard gener alizable and clinically 
+pr actical screening tools. Finally , even when predicti ve performance is 
+globally eq uiv alent across paths, it is possible that some of these 
+models perform better in certain subsets of a heter ogeneo us sample. 
+F uture studies could consider g eneralizability acr oss subgroups, or 
+performance in particular subgroups of inter est, as a w ay to prune the 
+final collection of models at the user’s discretion.
+A key future implication of these findings is that, with further 
+model development and e xter nal v alidation, resear chers and clin -
+icians could select a high-performing stroke prediction model based 
+on the data types that are re adily a v ailable to them without a not able 
+loss in pr edictiv e performance. In clinical scenarios where ov ernight 
+PSG or simpler single-channel simple metrics like electro -
+encephalogr am and o vernight o ximetry are commonly used (e.g., 
+sleep apnea screenin g), a stroke pr ediction algorithm incorporating 
+age and ph ysiological sleep features could be salient. Ho wev er , if 
+o vernight PSG and re lated devices are una v ailable, a risk score in -
+cluding only measured and self-report ed medical risk factors may be 
+more practical.
+Predicti ve models are rar ely uniq ue. The bigge r and more com -
+plicat ed the data, the great er the chances that there e xist multiple 
+counterfac tual pr ediction models with similar performance. This 
+leads to probl ems interpr eting analytic res ults and could ultimatel y 
+re duce repr oducibility and lead to misguided health and policy re -
+commendations for sleep-informed screening and prev entiv e med -
+icine. While e xploring the entire space of models using methods 
+such as MPS is not essential for every scientific endea vor , it is crucial 
+that resear chers and clinicians ackno wledg e the multitude of feature 
+sets that could re late to underl ying health phenomena. For each 
+pr ediction model present ed, other (pot entially unmeasur ed) fea -
+tur es may pro vide alte rnativ e models that perform similarl y well. 
+Our hope is that as new methodological model selection develop -
+ments continue to emerge, considering the entire collection of 
+plausible prediction models will become more common when 
+designing clinically practical risk prediction tools, rather than fo -
+cusing on only a single model deemed empirically opt imal on one 
+giv en data set. Such efforts could ultimatel y promo te sleep health, as 
+well as public health more broadl y .
+A uthor contributions
+Lucas Mentch : Conceptualization, Methodology , W riting - ori -
+ginal draft, W riting - revie w and editing, Supervision. Ale xander 
+Dukart : Methodology , W riting - revie w and editing. Ry an Cecil : 
+Methodology , W riting - re view and editing. Bradle y Wheeler : 
+Formal analy sis, Data curation, Soft w are, Visualization. Daniel J. 
+Buysse : W riting - revie w and editing. Meredith L. Wallace : 
+Conceptualization, Funding acq uisition, W riting - revie w and 
+editing, Project administration, Supervision.
+Funding
+This wor k w as funded by the National Institute on Aging under 
+grant number R0 1 A G05633 1 (PI: W allace).
+Declaration of gener ative AI and AI-assisted technologies in the 
+writing proce ss
+None.
+Data sharing
+The de-identified Sleep Heart Health data used in the pr esent 
+study are a v ailable from the Na tional Sleep R esear ch R esource 
+(www .sleepdata.org).
+Declaration of conflicts of inter est
+Financial Disclosure . For D JB: Over the past 4 y ears, he has served 
+as a paid consultant to Sleep N umber , Synchronicity Pharma, and 
+Google Health (not great er than $50 0 0 per y ear for each). Consulting 
+has focused on insomnia, measurement of sleep charact eristics, re -
+lationships betwee n sleep and health outcomes, and interv entions 
+for sleep pr oblems. He is an author of q uestionnaires including the 
+Fig. 1. Featur e combinations that predict incident stroke in the Sleep Heart Health S tudy data set 
+L. Mentch et al. Sleep Health: Journal of the National Sleep Fo undation xxx (xxxx) xxx–xxx
+4
+=== Page 5 ===
+Pittsburgh Sleep Quality Inde x, Pittsburgh Sleep Quality Inde x 
+A ddendum for PTSD (PSQI-A), Brief Pittsburgh Sleep Quality Inde x 
+(B-PSQI), Dayt ime Insomnia Sympt oms Scale, Pittsburgh Sleep Diary , 
+Insomnia Sympt om Questionnaire, and R U_SA TED (cop yrights held 
+by U niv ersity of Pittsburgh). These instruments ha ve been licensed 
+to commercial entities for fees by the U niv ersity of Pittsburgh. He 
+re ceiv es a portion of the licensing fees, paid to him by the U niv ersity 
+of Pittsburgh. He is also co-author of the Consensus Sleep Diary 
+(cop yright ed by the authors), which is licensed to commercial en -
+tities for a fee by T oront o Metropolitan U niv ersity; He recei ves a 
+portion of these licensing fees. He has recei ved gr ant/contract sup -
+port from NIH, PCORI, AHRQ, VA and Sleep N umber for resear ch 
+re lating to sleep, insomnia, sleep interv entions, and q uestionnaire 
+devel opment. For ML W : In the past 5 y ears, she w as a paid statistical 
+consultant for No ctem Health, Sleep N umber Bed and Health 
+Rh ythms, and recei ved honorarium from the Na tional Sleep 
+Foun dation as a statistical edit or for Sleep Health. No financial dis -
+closur es for LM, AD, R C, or B W . Non-Financial Disclosure . No non- 
+financial disclosures for LM, AD, R C, B W , D JB, or ML W .
+R eferences
+1. Kissel N, Mentch L. Forw ard stability and model path selection. Stat Comput. 
+2024;34:82.
+2. D’Amour A, Heller K, Moldov an D, et al. U nderspecification presents challenges for 
+credibility in modern machine learning. J Mach Learn Res. 2022;23:1–6 1.
+3. Breiman L. S tatistical modeling: the two cultures (with comments and a rejoinder 
+by the author). Stat Sci. 20 0 1;1 6:1 99–23 1 . https://doi.org/1 0. 1 2 1 4/ss/1 0 092 1 3 7 26
+4. Marx C., Calmon F ., Ustun B. Predicti ve multiplicity in classification. Present ed at: 
+Proceedings of the 3 7th International Conference on Machine Learning; 2020; 
+Proceedings of Machine Learning R esearch. https://proceedings.mlr .press/v1 1 9/ 
+marx20a.html.
+5. Kim J, Thay abaranathan T, Donnan G A, et al. Global stroke statistics 20 1 9. Int J 
+Str oke. 2020;1 5(8):81 9–838 . https://doi.org/1 0. 1 1 77/1 7 4 7 4930209095 45
+6. Palaniappan LP, Allen NB, Almarzooq ZI, et al. 2026 Heart Disease and S troke S tatistics: 
+a report of US and global data from the American Heart Association. Circulation. 
+2026;1 53(9):e275–e906 . https://doi.org/1 0. 1 1 6 1/CIR.0 0 0 0 0 0 0 0 0 0 0 0 1 4 1 2
+7. Hindsholm MF, García R odríguez LA, Brandes A, et al. R ecurrent ischemic stroke in 
+patients with atrial fibrillation while receiv ing oral anticoagulants. JAMA Neur ol. 
+2024;81(8):805–81 3 . https://doi.org/1 0. 1 0 0 1/jamaneurol.202 4. 1 892
+8. Petersen CL, Hougaard A, Gaist D, Hallas J. Risk of stroke and m yocardia l infarction 
+among initiators of triptans. JAMA N eurol. 2024;81(3):248–254 . https://doi.org/1 0. 
+1 0 0 1/jamaneurol.2023.5549
+9. W allace ML, Mentch L, Wheeler BJ, et al. Use and misuse of random forest v ariable 
+importance metrics in medicine: demonstrations through incident stroke pre -
+diction. BMC Med Res Methodol. 2023;23(1):1 4 4 . https://doi.org/1 0. 1 1 86/s1 287 4- 
+023-0 1 965-x
+1 0. Jeffers AM, Glantz S, By ers AL, K eyhani S. Association of cannabis use with car -
+dio v ascular outcomes among US adults. J Am Heart Assoc. 2024;1 3(5):e030 1 78 . 
+https://doi.org/1 0. 1 1 6 1/jaha. 1 23.030 1 78
+1 1. Columbo JA, Day a N, Colantonio LD, et al. Deriv ation and v alidation of ICD-1 0 
+codes for identifying incident stroke. JAMA N eurol. 2024;81(8):875–881 . https:// 
+doi.org/1 0. 1 0 0 1/jamaneurol.202 4.204 4
+1 2. Fu M, Liu Y, Hou Z, W ang Z. Interpre table prediction of acute ischemic stroke after 
+hip fractur e in patients 65 ye ars and older based on machine learning and SHAP. 
+Arc h Geront ol Geriatr. 2025;1 29:1 0564 1 . https://doi.org/1 0. 1 0 1 6/j.arc hger .2024. 
+1 0564 1
+1 3. Quan SF, How ard B V, Iber C, et al. The Sleep Heart Health S tudy: design, rationale, 
+and methods. Sleep. 1 99 7;20(1 2):1 07 7–1 085.
+1 4. Boehme AK, Esen wa C, Elkind MSV. S troke risk factors, genetics, and prev ention. 
+Circ Res. 20 1 7;1 20(3):4 7 2–495 doi:1 0. 1 1 6 1/CIR CRESAHA. 1 1 6.308398 .
+1 5. Mohamed B, Y arlagadda K, Self Z, et al. Obstructiv e sleep apnea and stroke: de -
+termining the mechanisms behind their association and treatment options. T ran sl 
+Str oke Res. 2024;1 5(2):239–332 . https://doi.org/1 0. 1 0 07/s1 29 75-023-0 1 1 23-x
+1 6. Tian F, Chen L, Qian ZM, et al. Ranking age -specific modifiable risk factors for 
+cardio v ascular disease and mortality: evidence from a population-based long -
+itudinal study. EClinicalMedicine. 2023;64:1 02230 . https://doi.org/1 0. 1 0 1 6/j. 
+eclinm.2023. 1 02230
+1 7. Qi W, Ma J, Guan T, et al. Risk factors for incident stroke and its subtypes in China: 
+a prospecti ve study. J Am Heart Assoc. 2020;9(2 1):e0 1 6352 . https://doi.org/1 0. 
+1 1 6 1/jaha. 1 20.0 1 6352
+1 8. K uhn M. Building predicti ve models in R using the caret packag e. J Stat Sof tw. 
+20 08;28(5):1–26 . https://doi.org/1 0. 1 863 7/jss.v028.i05
+1 9. ggplot2: Elegant Gr aphics for Data Analysis. Springer - Verlag Ne w Y ork; 20 1 6.
+20. ggalluvial: Alluvial Plots in 'ggplot2’; 2026.
+L. Mentch et al. Sleep Health: Journal of the National Sleep Fo undation xxx (xxxx) xxx–xxx
+5

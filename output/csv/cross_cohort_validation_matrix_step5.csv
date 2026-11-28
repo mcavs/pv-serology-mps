@@ -1,0 +1,7 @@
+Step,Train,Test,Model,Path,AUC,Sensitivity,Specificity
+5,Brazil,Solomon Islands,Logistic Regression,W50 + W40 + W36 + W01 + W06,0.8307,0.7826,0.8073
+5,Brazil,Solomon Islands,Decision Tree,W47 + W50 + WxE + W16 + W01,0.74,0.6261,0.8836
+5,Brazil,Solomon Islands,Random Forest,W50 + W01 + W30 + W25 + W38,0.8244,0.7087,0.8855
+5,Brazil,Thailand,Logistic Regression,W50 + W40 + W36 + W01 + W06,0.8438,0.7887,0.8758
+5,Brazil,Thailand,Decision Tree,W47 + W50 + WxE + W16 + W01,0.7159,0.662,0.834
+5,Brazil,Thailand,Random Forest,W50 + W01 + W30 + W25 + W38,0.8314,0.8028,0.7355

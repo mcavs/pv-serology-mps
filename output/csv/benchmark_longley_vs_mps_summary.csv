@@ -1,0 +1,5 @@
+Panel_Name,Num_Proteins,Proteins,Global_Pooled_AUC,Brazil_CV_AUC,Solomon_CV_AUC,Thailand_CV_AUC,Transfer_Solomon_AUC,Transfer_Thailand_AUC,Control_Specificity
+Longley et al. (8-Protein Panel),8,W50 + W01 + W30 + W47 + W02 + W08 + W58 + W39,0.8432,0.8254,0.8519,0.8557,0.8214,0.8508,0.9639
+MPS Global 4-Protein Panel (Pooled),4,W50 + W11 + W36 + W01,0.8548,0.8381,0.8551,0.8685,0.8206,0.8415,1
+MPS Brazil 4-Protein Panel (RF Top),4,W50 + W30 + W41 + W01,0.837,0.8506,0.8595,0.8638,0.8496,0.8402,1
+MPS Brazil 4-Protein Panel (LR Top),4,W50 + W30 + W36 + W01,0.8424,0.8352,0.8467,0.85,0.8297,0.8397,1
