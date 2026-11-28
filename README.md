@@ -5,11 +5,9 @@
 
 This repository contains the data processing pipelines, Model Path Selection (MPS) algorithms, benchmarking scripts, and high-resolution figures for analyzing *Plasmodium vivax* serological exposure markers.
 
-Collaborative Research: **Mustafa Cavus** & **Nuno Sepulveda**
-
 ---
 
-## 🔬 Overview & Study Context
+## Overview & Study Context
 
 Serological exposure markers (SEMs) provide an effective strategy for identifying individuals with recent *Plasmodium vivax* blood-stage infections (within the previous 9 months) who are likely carriers of clinically silent liver-stage hypnozoites.
 
@@ -24,7 +22,7 @@ While seminal studies (*Longley et al., Nature Medicine, 2020*) proposed an **8-
 
 ---
 
-## 🎯 Key Findings & Breakthroughs
+## Key Findings & Breakthroughs
 
 1. **4 Antibodies as the Optimal Diagnostic Panel:**
    - Comparing panel depths from 3 to 5 antibodies demonstrates a clear performance plateau at **Step 4** (e.g., Brazil RF AUC: 0.846 $\rightarrow$ 0.854; Thailand RF AUC: 0.887 $\rightarrow$ 0.902).
@@ -37,7 +35,7 @@ While seminal studies (*Longley et al., Nature Medicine, 2020*) proposed an **8-
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 ├── R/                                     # R analysis and modeling scripts
@@ -59,14 +57,12 @@ While seminal studies (*Longley et al., Nature Medicine, 2020*) proposed an **8-
 │   ├── csv/                               # 10-fold CV results, transfer matrices & benchmarks
 │   └── figures/                           # High-resolution (300 DPI) publication alluvial & ROC figures
 ├── papers/                                # Reference literature (Longley et al. 2020; Mentch et al. 2026)
-├── YOL_HARITASI_VE_SONUC_REHBERI.txt      # Methodological roadmap and file mapping (Turkish)
-├── BENCHMARK_VE_KURESEL_ANALIZ_REHBERI.txt# Isolated benchmark documentation and comparative logs
 └── README.md                              # Project overview and reproduction guidelines
 ```
 
 ---
 
-## 🚀 Reproduction & Usage
+## Reproduction & Usage
 
 ### 1. Requirements
 Install the required R packages:
@@ -96,7 +92,7 @@ Rscript R/13_generate_step_progression_matrices.R
 
 ---
 
-## 📊 Key Results Summary
+## Key Results Summary
 
 ### Global Head-to-Head Benchmark Table (Random Forest, 10-Fold CV & External Transfer)
 
@@ -111,7 +107,7 @@ Rscript R/13_generate_step_progression_matrices.R
 
 ---
 
-## 📜 References
+## References
 - **Longley, R. J. et al.** (2020). *Development and validation of serological markers for detecting recent Plasmodium vivax infection.* **Nature Medicine**, 26(5), 741–749.
 - **Mentch, L., Kissel, H., & Sepulveda, N.** (2026). *Model Path Selection for Identifying Explanatory Subsets of Risk Factors.* **Sleep Health**.
 - **Kissel, H., & Mentch, L.** (2021). *Forward Model Path Selection.* **arXiv preprint arXiv:2104.14441**.
