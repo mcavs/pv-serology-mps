@@ -7,7 +7,7 @@ This repository contains the data processing pipelines, Model Path Selection (MP
 
 ---
 
-## Overview & Study Context
+## Overview
 
 Serological exposure markers (SEMs) provide an effective strategy for identifying individuals with recent *Plasmodium vivax* blood-stage infections (within the previous 9 months) who are likely carriers of clinically silent liver-stage hypnozoites.
 
@@ -22,7 +22,7 @@ While seminal studies (*Longley et al., Nature Medicine, 2020*) proposed an **8-
 
 ---
 
-## Key Findings & Breakthroughs
+## Key Findings
 
 1. **4 Antibodies as the Optimal Diagnostic Panel:**
    - Comparing panel depths from 3 to 5 antibodies demonstrates a clear performance plateau at **Step 4** (e.g., Brazil RF AUC: 0.846 $\rightarrow$ 0.854; Thailand RF AUC: 0.887 $\rightarrow$ 0.902).
@@ -62,7 +62,7 @@ While seminal studies (*Longley et al., Nature Medicine, 2020*) proposed an **8-
 
 ---
 
-## Reproduction & Usage
+## Reproduction
 
 ### 1. Requirements
 Install the required R packages:
