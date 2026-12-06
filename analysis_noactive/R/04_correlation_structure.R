@@ -191,3 +191,176 @@ message(sprintf("\nFULL vs NOACTIVE correlation matrices agree: r = %.4f", same)
 message(sprintf("Mean |rho| among the 65 antibodies: %.3f",
                 mean(abs(C[upper.tri(C)]), na.rm = TRUE)))
 message("\nSaved 2 figures and 3 tables.")
+
+# ==============================================================================
+# (f) The meeting's actual question (N. Sepulveda, 4 Dec 2026, 00:31:00):
+#     "are the four antibodies our model selects highly correlated with the ones
+#      in the published panel, or do they provide distinct information?"
+#
+#     Asked of the WHOLE equivalence class, not of one representative panel.
+#     Reporting a single 4 x 8 block would reintroduce exactly the false
+#     uniqueness that MPS exists to expose: `W50 + W11 + W36 + W01` is one of
+#     208 discovered paths, not the panel.
+#
+#     Distance from the published panel is measured for an antibody f as
+#         d(f) = max over the 8 Longley proteins of rho(f, .)
+#     i.e. how well the best single published protein stands in for f. A
+#     protein that is itself in the panel has d = 1 by definition and is
+#     reported separately.
+# ==============================================================================
+lon8 <- PANELS[["Longley 8"]]
+
+d_to_longley <- function(f) {
+  if (f %in% lon8) return(1)
+  max(C[f, lon8], na.rm = TRUE)
+}
+closest_longley <- function(f) {
+  if (f %in% lon8) return(f)
+  lon8[which.max(C[f, lon8])]
+}
+
+# ------------------------------------------------------------------------------
+# (f1) Antibody level, over every antibody MPS ever selects
+# ------------------------------------------------------------------------------
+ab_dist <- ann %>%
+  filter(times_selected > 0) %>%
+  mutate(
+    in_longley  = antibody %in% lon8,
+    max_rho     = round(vapply(antibody, d_to_longley, numeric(1)), 3),
+    closest     = vapply(antibody, closest_longley, character(1)),
+    mean_rho    = round(vapply(antibody,
+                    function(f) mean(C[f, setdiff(lon8, f)], na.rm = TRUE),
+                    numeric(1)), 3)
+  ) %>%
+  select(antibody, cluster, times_selected, pct_of_slots, uni_auc,
+         in_longley, max_rho, closest, mean_rho) %>%
+  arrange(desc(pct_of_slots))
+
+write_csv(ab_dist, file.path(CSV_DIR, "antibody_distance_to_longley8.csv"))
+
+# share of all selected panel slots that the published panel can stand in for
+slot_w <- ab_dist$pct_of_slots / sum(ab_dist$pct_of_slots)
+share_in_panel <- round(100 * sum(slot_w[ab_dist$in_longley]), 1)
+share_covered  <- round(100 * sum(slot_w[!ab_dist$in_longley & ab_dist$max_rho >= 0.70]), 1)
+share_distinct <- round(100 * sum(slot_w[!ab_dist$in_longley & ab_dist$max_rho <  0.70]), 1)
+
+# ------------------------------------------------------------------------------
+# (f2) Path level: all 208 paths, how far each sits from the published panel
+# ------------------------------------------------------------------------------
+path_files <- list.files(CSV_DIR, pattern = "_step4_cv_results\\.csv$", full.names = TRUE)
+paths <- bind_rows(lapply(path_files, read_csv, show_col_types = FALSE))
+
+step_cols <- grep("^Step_", names(paths), value = TRUE)
+paths_long <- paths %>%
+  mutate(.row = row_number()) %>%
+  select(.row, scenario, cohort, model, auc, all_of(step_cols)) %>%
+  pivot_longer(all_of(step_cols), values_to = "antibody") %>%
+  filter(!is.na(antibody))
+
+path_dist <- paths_long %>%
+  mutate(in_longley = antibody %in% lon8,
+         max_rho    = vapply(antibody, d_to_longley, numeric(1))) %>%
+  group_by(.row, scenario, cohort, model, auc) %>%
+  summarise(
+    panel          = paste(antibody, collapse = " + "),
+    n_from_longley = sum(in_longley),
+    mean_max_rho   = round(mean(max_rho), 3),
+    min_max_rho    = round(min(max_rho), 3),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(auc))
+
+write_csv(path_dist, file.path(CSV_DIR, "path_distance_to_longley8.csv"))
+
+overlap_tbl <- path_dist %>%
+  count(scenario, n_from_longley, name = "n_paths") %>%
+  group_by(scenario) %>%
+  mutate(pct = round(100 * n_paths / sum(n_paths), 1)) %>%
+  ungroup()
+write_csv(overlap_tbl, file.path(CSV_DIR, "path_overlap_with_longley8.csv"))
+
+# Does moving away from the published panel cost accuracy? Tested within
+# cohort x model x arm, because AUC is not comparable across those strata.
+cor_within <- path_dist %>%
+  group_by(scenario, cohort, model) %>%
+  filter(n() >= 5, sd(mean_max_rho) > 0) %>%
+  summarise(rho_auc = cor(mean_max_rho, auc, method = "spearman"),
+            n_paths = n(), .groups = "drop")
+
+# ------------------------------------------------------------------------------
+# (f3) Figures
+# ------------------------------------------------------------------------------
+p_ab_dist <- ab_dist %>%
+  filter(pct_of_slots > 0.4) %>%
+  mutate(antibody = factor(antibody, levels = rev(antibody)),
+         grp = ifelse(in_longley, "In the published panel",
+               ifelse(max_rho >= 0.70, "Substitutable (max rho >= 0.70)",
+                                       "Distinct (max rho < 0.70)"))) %>%
+  ggplot(aes(x = antibody, y = max_rho, fill = grp)) +
+  geom_col(width = 0.72) +
+  geom_hline(yintercept = 0.70, linetype = "dashed", colour = "gray35") +
+  geom_text(aes(label = sprintf("%.0f%%", pct_of_slots)),
+            hjust = -0.25, size = 2.9, colour = "gray25") +
+  coord_flip(ylim = c(0, 1.08)) +
+  scale_fill_manual(values = c("In the published panel" = "#2171b5",
+                               "Substitutable (max rho >= 0.70)" = "#9ecae1",
+                               "Distinct (max rho < 0.70)" = "#cb181d"), name = NULL) +
+  labs(
+    title = "Can the published eight proteins stand in for what MPS selects?",
+    subtitle = paste0(
+      "Every antibody taking more than 0.4 % of panel slots across all ",
+      nrow(paths), " discovered paths.\n",
+      "Bar = highest Spearman correlation with any of the Longley et al. ",
+      "eight proteins. Label = share of all slots."),
+    x = NULL, y = expression(max~rho~to~the~published~panel)
+  ) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "bottom", panel.grid.major.y = element_blank(),
+        plot.title = element_text(face = "bold", size = 13),
+        plot.subtitle = element_text(colour = "gray30", size = 8.5))
+
+ggsave(file.path(FIG_DIR, "antibody_distance_to_longley8.png"),
+       p_ab_dist, width = 9, height = 7.5, dpi = 300)
+
+p_path <- path_dist %>%
+  mutate(scenario = factor(scenario, levels = c("FULL", "NOACTIVE"),
+           labels = c("All participants", "Current infections excluded"))) %>%
+  ggplot(aes(x = mean_max_rho, y = auc, colour = factor(n_from_longley))) +
+  geom_point(alpha = 0.75, size = 1.9) +
+  facet_wrap(~ scenario) +
+  scale_colour_brewer(palette = "YlGnBu", direction = 1,
+                      name = "Proteins shared\nwith Longley 8") +
+  labs(
+    title = "Most paths rely on antibodies the published panel cannot replace",
+    subtitle = paste0("One point per discovered path (", nrow(path_dist),
+      " in total). x = mean, over the path's four antibodies, of the highest\n",
+      "correlation with any published protein. Within cohort x model x arm the ",
+      "rank correlation between\nthat closeness and AUC is inconsistent ",
+      "(median +0.24, range -0.71 to +0.83, 6-16 paths per stratum), so these ",
+      "data neither\nshow nor rule out a cost to moving away from the ",
+      "published panel. AUC is not comparable across cohorts or models."),
+    x = "Mean closeness to the published panel", y = "10-fold CV AUC"
+  ) +
+  theme_minimal(base_size = 10) +
+  theme(plot.title = element_text(face = "bold", size = 13),
+        plot.subtitle = element_text(colour = "gray30", size = 8.5),
+        strip.text = element_text(face = "bold"))
+
+ggsave(file.path(FIG_DIR, "path_distance_to_longley8.png"),
+       p_path, width = 10, height = 5, dpi = 300)
+
+# ------------------------------------------------------------------------------
+message("\n--- Slots the published panel accounts for (weighted by selection) ---")
+message(sprintf("  already in the panel          : %5.1f %%", share_in_panel))
+message(sprintf("  substitutable, max rho >= 0.70: %5.1f %%", share_covered))
+message(sprintf("  distinct,      max rho <  0.70: %5.1f %%", share_distinct))
+
+message("\n--- Most-selected antibodies vs the published panel ---")
+print(as.data.frame(head(ab_dist, 12)))
+
+message("\n--- How many of a path's 4 proteins come from the published 8 ---")
+print(as.data.frame(overlap_tbl))
+
+message("\n--- Spearman cor(closeness to Longley, AUC), within cohort x model ---")
+print(as.data.frame(cor_within))
+message(sprintf("  median across strata: %+.3f", median(cor_within$rho_auc, na.rm = TRUE)))

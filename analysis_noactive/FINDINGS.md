@@ -79,7 +79,7 @@ unnecessary G6PD-related drug exposure — must be withdrawn.
 ## 4. The MPS re-discovery confirms the loss is modest — and exposes a deeper issue
 
 Running the full depth-4 MPS search again in both arms (3 model families ×
-4 cohorts × 2 arms = 24 searches, 428 paths):
+4 cohorts × 2 arms = 24 searches, 208 paths):
 
 | Model | Cohort | Best panel AUC, all | Best panel AUC, excl. | Δ |
 |---|---|---|---|---|
@@ -101,7 +101,7 @@ pooled random-forest panel illustrates the problem:
 - this run, all participants: `W50 + W01 + W11 + W51`
 - this run, current infections excluded: `W50 + W30 + W56 + W01`
 
-The first two differ only in the search seed. Across all 428 discovered paths,
+The first two differ only in the search seed. Across all 208 discovered paths,
 **52–56 distinct antibodies** appear in at least one panel. Only two are
 consistently chosen:
 
@@ -124,7 +124,7 @@ genuinely interchangeable among many antibodies at equivalent performance. That
 is a more useful message for assay designers than a single fixed panel, because
 it tells them what they may substitute when an antigen is unavailable.
 
-## 5. The correlation structure explains the interchangeability
+## 5. The correlation structure accounts for the interchangeability in these data
 
 Spearman correlations among all 65 antibodies, pooled endemic cohorts, current
 infections excluded (`figures/antibody_correlation_heatmap.png`,
@@ -171,12 +171,81 @@ Note that W50 and W01 correlate with each other at only **0.53** — low for thi
 matrix. They survive every search precisely because they are the two strongest
 antibodies that are *not* redundant with one another.
 
-**Interpretation.** The Rashomon effect in section 4 is not noise in the search:
-it is a direct consequence of a correlation matrix with one dominant axis and a
-block of ~20 strong, mutually redundant readouts. This is the mechanistic
-explanation the meeting asked for, and it converts the "unstable panel" problem
-into a concrete deliverable — a substitution table telling an assay designer
-which antigens may replace which at equivalent performance.
+**Interpretation, with a caveat.** In this dataset the Rashomon effect of
+section 4 lines up with the correlation structure: one dominant axis plus a
+block of ~20 strong, mutually redundant readouts. That is an empirical finding
+here, **not a methodological necessity**. Kissel & Mentch are explicit that
+features appearing at the same stage of a path "contribute equally valuable
+signal and not necessarily the same signal", and they need not be correlated at
+all. Section 5a below shows that our own data contain exactly that case. The
+substitution table remains a concrete deliverable for assay designers, but it
+should be presented as what it is — a map of empirical redundancy in these
+cohorts — rather than as a general account of why MPS paths branch.
+
+## 5a. Half of what MPS selects is not in the published panel, and cannot be replaced by it
+
+The meeting asked whether the antibodies our model selects are highly correlated
+with the published eight or provide distinct information (N. Sepúlveda,
+00:31:00). Asking that of a single representative panel would reintroduce the
+false uniqueness MPS exists to expose, so it is asked of the whole equivalence
+class: for every antibody MPS ever selects, how well does the *best* of Longley's
+eight proteins stand in for it?
+
+Weighting each antibody by its share of all panel slots across the 208 paths:
+
+| | share of all selected slots |
+|---|---|
+| already one of the published eight | 46.3 % |
+| not in the panel, substitutable (max rho ≥ 0.70) | 1.7 % |
+| **not in the panel, not substitutable (max rho < 0.70)** | **52.0 %** |
+
+The middle category is almost empty. Antibodies outside the published panel are
+rarely near-copies of something inside it — they are either in the panel or
+genuinely apart from it. Among the most frequently selected:
+
+| Antibody | % of slots | in Longley 8 | max rho to the panel | univariate AUC |
+|---|---|---|---|---|
+| W50 | 19.1 | yes | — | 0.777 |
+| W01 | 14.1 | yes | — | 0.698 |
+| **W40** | 5.2 | no | 0.683 | 0.663 |
+| W30 | 4.2 | yes | — | 0.679 |
+| **W49** | 2.7 | no | 0.631 | 0.663 |
+
+W40 and W49 carry as much univariate signal as a typical published protein
+(AUC ≈ 0.66) while correlating with none of them above 0.70.
+
+At path level, the overlap with the published panel is consistently partial
+(`csv/path_overlap_with_longley8.csv`):
+
+| Proteins shared with Longley 8 | all participants | current infections excluded |
+|---|---|---|
+| 0 | 5.6 % | 2.0 % |
+| 1 | 24.3 % | 26.7 % |
+| **2** | **50.5 %** | **56.4 %** |
+| 3 | 18.7 % | 13.9 % |
+| 4 | 0.9 % | 1.0 % |
+
+The modal path takes two of its four proteins from the published eight — almost
+always W50 and W01 — and fills the remaining two from outside it. **Exactly one
+of the 208 paths lies entirely inside Longley's panel.**
+
+**Does moving away from the published panel cost accuracy? These data do not
+say.** Within each cohort × model × arm stratum the Spearman correlation between
+a path's closeness to the published panel and its AUC has median **+0.235** but
+ranges from **−0.71 to +0.83**, on 6–16 paths per stratum. The weak positive
+tendency is not something to lean on, and it is equally not evidence that
+departing from the panel is free. Settling this needs a design that compares
+matched panels directly, not a post-hoc correlation across paths.
+
+**Interpretation.** Two readings matter for the manuscript. First, this is the
+case the caveat above anticipates: W11 and W36 sit in cluster 3, the weak block,
+while six of Longley's eight sit in cluster 6 — co-selected features that are
+*not* mutually correlated. Second, the published panel is not simply a larger
+version of ours. It is a denser sample of one region of the correlation
+structure, whereas MPS panels spread across it. That is a stronger claim than
+"equivalent performance with half the proteins", and it is testable: if the
+non-panel antibodies truly carry separate signal, a panel built from them alone
+should still classify above chance.
 
 ## 6. What this means for the manuscript
 

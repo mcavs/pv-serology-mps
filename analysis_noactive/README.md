@@ -50,7 +50,7 @@ analysis_noactive/
 │   ├── 01_fixed_panel_benchmark.R  pre-specified panels, FULL vs NOACTIVE
 │   ├── 02_mps_noactive.R         full depth-4 MPS discovery, both arms
 │   ├── 03_stability_and_comparison.R  antibody stability + comparison figures
-│   └── 04_correlation_structure.R  antibody correlation / clustering
+│   └── 04_correlation_structure.R  antibody correlation, clustering, distance to Longley 8
 ├── data/                         data_full.rds, data_noactive.rds, w_features.rds
 ├── output/csv/                   result tables
 ├── output/figures/               figures
@@ -132,10 +132,15 @@ panel beats another.
 | `csv/antibody_cluster_annotation.csv` | per antibody: cluster, univariate AUC, correlation with W50/W01, selection share |
 | `csv/antibody_cluster_summary.csv` | cluster sizes, within-cluster correlation, share of panel slots |
 | `csv/antibody_substitution_map.csv` | nearest-neighbour substitutes for every selected antibody |
+| `csv/antibody_distance_to_longley8.csv` | per selected antibody: can any published protein stand in for it? |
+| `csv/path_distance_to_longley8.csv` | all 208 paths: overlap with the published panel, closeness, AUC |
+| `csv/path_overlap_with_longley8.csv` | distribution of how many of a path's 4 proteins are Longley's |
 | `figures/fixed_panel_benchmark_full_vs_noactive.png` | pre-specified panels, both arms, with CIs |
 | `figures/mps_best_path_full_vs_noactive.png` | MPS best panels, both arms, with CIs |
 | `figures/antibody_selection_frequency.png` | antibody stability across all paths |
 | `figures/antibody_correlation_heatmap.png` | 65x65 Spearman heat map, clustered |
 | `figures/antibody_dendrogram.png` | antibody dendrogram with cluster boxes |
+| `figures/antibody_distance_to_longley8.png` | can the published eight stand in for what MPS selects? |
+| `figures/path_distance_to_longley8.png` | path closeness to the published panel vs AUC |
 
 See `FINDINGS.md` for the interpretation.
