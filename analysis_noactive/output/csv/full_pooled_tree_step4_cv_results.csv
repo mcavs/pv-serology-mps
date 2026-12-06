@@ -1,0 +1,9 @@
+path_id,depth,features,auc,auc_lo95,auc_hi95,sensitivity,specificity,threshold,n,n_pos,Step_1,Step_2,Step_3,Step_4,scenario,cohort,model
+4,4,W50 + W30 + W51 + W56,0.8044,0.7803,0.8285,0.7351,0.8008,0.1294,2490,502,W50,W30,W51,W56,FULL,Pooled (3 endemic),tree
+5,4,W50 + W40 + W56 + W01,0.8039,0.7799,0.8279,0.7231,0.7938,0.1803,2490,502,W50,W40,W56,W01,FULL,Pooled (3 endemic),tree
+3,4,W50 + W30 + W51 + W17,0.8028,0.779,0.8266,0.741,0.8129,0.1227,2490,502,W50,W30,W51,W17,FULL,Pooled (3 endemic),tree
+6,4,W50 + W40 + W56 + W30,0.7984,0.7742,0.8225,0.7351,0.7676,0.1306,2490,502,W50,W40,W56,W30,FULL,Pooled (3 endemic),tree
+1,4,W50 + W30 + W01 + W17,0.7931,0.7686,0.8175,0.7032,0.8214,0.1351,2490,502,W50,W30,W01,W17,FULL,Pooled (3 endemic),tree
+2,4,W50 + W30 + W01 + W35,0.7882,0.7643,0.8121,0.8406,0.6237,0.1,2490,502,W50,W30,W01,W35,FULL,Pooled (3 endemic),tree
+7,4,W50 + W40 + W14 + W01,0.7816,0.7565,0.8067,0.6813,0.8094,0.1583,2490,502,W50,W40,W14,W01,FULL,Pooled (3 endemic),tree
+8,4,W50 + W40 + W14 + W07,0.7697,0.7439,0.7956,0.6813,0.7958,0.1277,2490,502,W50,W40,W14,W07,FULL,Pooled (3 endemic),tree

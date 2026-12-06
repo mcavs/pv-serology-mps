@@ -1,0 +1,6 @@
+cohort,n_full,pos_full,active_removed,n_noactive,pos_noactive,pos_rate_full,pos_rate_noactive,pct_of_pos_removed
+brazil,928,203,40,888,163,21.88,18.36,19.7
+control,370,0,0,370,0,0,0,0
+solomon,860,265,93,767,172,30.81,22.43,35.09
+thailand,829,72,25,804,47,8.69,5.85,34.72
+pooled (3 endemic),2617,540,158,2459,382,20.63,15.53,29.26

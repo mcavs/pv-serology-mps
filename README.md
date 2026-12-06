@@ -18,11 +18,13 @@ While seminal studies (*Longley et al., Nature Medicine, 2020*) proposed an **8-
 - **Solomon Islands (Pacific Cohort):** $N = 754$ (230 positive, 524 negative)
 - **Thailand (Southeast Asia Cohort):** $N = 812$ (71 positive, 741 negative)
 - **Global Pooled Cohort:** Combined $N = 2,490$ (502 positive, 1,988 negative)
-- **Malaria-Naive Negative Controls (French Panel):** $N = 370$ (0 positive - true negative verification)
+- **Malaria-Naive Negative Controls:** $N = 370$ (0 positive - true negative verification). Blood donors from four panels, identified by `sampleid` prefix: Australian Red Cross (100), Brazilian Red Cross (96), Thai Red Cross (72), Volunteer Blood Donor Registry Melbourne (102).
 
 ---
 
 ## Key Findings
+
+> **Partly superseded (December 2026).** The re-analysis in [`analysis_noactive/`](analysis_noactive/) adds DeLong 95 % confidence intervals and corrects a missing-data bug in the control cohort. Two claims below no longer hold: the 4-protein panel is **equivalent** to, not better than, the 8-protein panel (all CIs overlap), and the "zero false positives" result was computed on 83 of the 370 controls rather than all of them. See [`analysis_noactive/FINDINGS.md`](analysis_noactive/FINDINGS.md) for the current results.
 
 1. **4 Antibodies as the Optimal Diagnostic Panel:**
    - Comparing panel depths from 3 to 5 antibodies demonstrates a clear performance plateau at **Step 4** (e.g., Brazil RF AUC: 0.846 $\rightarrow$ 0.854; Thailand RF AUC: 0.887 $\rightarrow$ 0.902).
@@ -57,8 +59,14 @@ While seminal studies (*Longley et al., Nature Medicine, 2020*) proposed an **8-
 │   ├── csv/                               # 10-fold CV results, transfer matrices & benchmarks
 │   └── figures/                           # High-resolution (300 DPI) publication alluvial & ROC figures
 ├── papers/                                # Reference literature (Longley et al. 2020; Mentch et al. 2026)
+├── analysis_noactive/                     # Re-analysis of Dec 2026 — see note below
 └── README.md                              # Project overview and reproduction guidelines
 ```
+
+### Which analysis is current?
+
+- **`R/` + `output/`** — the original analysis (November 2026). All participants included.
+- **`analysis_noactive/`** — the re-analysis requested in the project meeting of **4 December 2026**: current *P. vivax* infections (`T_last_Pv == 0`) excluded, DeLong confidence intervals on every AUC, antibody correlation structure, and a substitution map. **Current results live here**; read `analysis_noactive/FINDINGS.md` first. It is self-contained and does not modify anything under `R/` or `output/`.
 
 ---
 

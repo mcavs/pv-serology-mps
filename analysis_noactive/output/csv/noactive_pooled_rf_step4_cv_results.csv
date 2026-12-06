@@ -1,0 +1,5 @@
+path_id,depth,features,auc,auc_lo95,auc_hi95,sensitivity,specificity,threshold,n,n_pos,Step_1,Step_2,Step_3,Step_4,scenario,cohort,model
+1,4,W50 + W30 + W56 + W01,0.843,0.8219,0.864,0.8263,0.7093,0.385,2345,357,W50,W30,W56,W01,NOACTIVE,Pooled (3 endemic),rf
+2,4,W50 + W30 + W56 + W18,0.8342,0.8116,0.8569,0.7479,0.7726,0.435,2345,357,W50,W30,W56,W18,NOACTIVE,Pooled (3 endemic),rf
+3,4,W50 + W30 + WxA + W46,0.8241,0.8012,0.8469,0.7171,0.8003,0.485,2345,357,W50,W30,WxA,W46,NOACTIVE,Pooled (3 endemic),rf
+4,4,W50 + W30 + WxA + W01,0.8168,0.7934,0.8401,0.7563,0.7455,0.435,2345,357,W50,W30,WxA,W01,NOACTIVE,Pooled (3 endemic),rf

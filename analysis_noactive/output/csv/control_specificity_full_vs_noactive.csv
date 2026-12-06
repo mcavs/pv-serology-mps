@@ -1,0 +1,13 @@
+scenario,model,panel,n_controls,specificity,false_positives
+FULL,Random Forest,Longley 8-protein,370,0.9757,9
+FULL,Random Forest,MPS global 4,370,0.973,10
+FULL,Random Forest,MPS Brazil 4 (RF),370,0.9838,6
+FULL,Logistic Regression,Longley 8-protein,370,0.9811,7
+FULL,Logistic Regression,MPS global 4,370,0.9946,2
+FULL,Logistic Regression,MPS Brazil 4 (RF),370,0.9811,7
+NOACTIVE,Random Forest,Longley 8-protein,370,0.973,10
+NOACTIVE,Random Forest,MPS global 4,370,0.9622,14
+NOACTIVE,Random Forest,MPS Brazil 4 (RF),370,0.9216,29
+NOACTIVE,Logistic Regression,Longley 8-protein,370,0.9973,1
+NOACTIVE,Logistic Regression,MPS global 4,370,0.9973,1
+NOACTIVE,Logistic Regression,MPS Brazil 4 (RF),370,0.9865,5
