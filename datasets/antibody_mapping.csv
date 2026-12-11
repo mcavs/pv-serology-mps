@@ -1,0 +1,61 @@
+w_code,protein_id,annotation,auc_all,in_longley8
+W01,PVX_099980,merozoite surface protein 1 (MSP1-19),0.713,TRUE
+W02,PVX_096995,tryptophan-rich antigen (Pv-fam-a),0.689,TRUE
+W03,PVX_088860,"sporozoite invasion- associated protein 2 (SIAP2), putative",0.526,FALSE
+W04,PVX_112680,unspecified product,0.580,FALSE
+W05,PVX_097715,hypothetical protein,0.647,FALSE
+W06,PVX_094830,"hypothetical protein, conserved",0.575,FALSE
+W07,PVX_112675,unspecified product,0.564,FALSE
+W08,PVX_112670,unspecified product,0.698,TRUE
+W09,PVX_101530,"Plasmodium exported protein, unknown function",0.564,FALSE
+W10,PVX_090970,"hypothetical protein, conserved",0.593,FALSE
+W11,PVX_084720,"translocon component PTEX150, putative",0.668,FALSE
+W12,PVX_003770,merozoite surface protein 5 (MSP5),0.670,FALSE
+W13,PVX_092990,tryptophan-rich antigen (Pv-fam-a),0.569,FALSE
+W14,PVX_112690,unspecified product,0.639,FALSE
+W15,PVX_091710,"hypothetical protein, conserved",0.608,FALSE
+W16,PVX_087885A,"rhoptry associated membrane antigen, putative",0.680,FALSE
+W17,PVX_003555,"Plasmodium exported protein, unknown function",0.647,FALSE
+W18,PVX_117385,"phosphatidylinositol-4- phosphate-5-kinase, putative",0.611,FALSE
+W19,PVX_082650,"merozoite surface protein 7 (MSP7), putative",0.558,FALSE
+W20,PVX_094255A,reticulocyte binding protein 2b (RBP2b),0.748,FALSE
+W21,PVX_098915,"subpellicular microtubule protein 1 (SPM1), putative",0.542,FALSE
+W22,PVX_088820A,tryptophan-rich antigen (Pv-fam-a),0.559,FALSE
+W23,PVX_117880,"rhoptry neck protein 2 (RON2), putative",0.475,FALSE
+W24,PVX_121897,tryptophan-rich antigen (Pv-fam-a),0.567,FALSE
+W25,PVX_125728,unspecified product,0.443,FALSE
+W26,PVX_090265,tryptophan-rich antigen (Pv-fam-a),0.635,FALSE
+W27,PVX_082700,merozoite surface protein 7 (MSP7.1),0.664,FALSE
+W28,PVX_097680,merozoite surface protein 3 (MSP3.3),0.556,FALSE
+W29,PVX_001000,"hypothetical protein, conserved",0.601,FALSE
+W30,PVX_097625,"merozoite surface protein 8 (MSP8), putative",0.681,TRUE
+W31,PVX_082670,"merozoite surface protein 7 (MSP7), putative",0.660,FALSE
+W32,PVX_099930A,high molecular weight rhoptry protein 2 (RhopH2),0.594,FALSE
+W33,PVX_084340,"IMP-specific 5'-nucleotidase, putative",0.589,FALSE
+W34,PVX_082735,thrombospondin-related anonymous protein (TRAP),0.607,FALSE
+W35,PVX_082645,"merozoite surface protein 7 (MSP7), putative",0.590,FALSE
+W36,PVX_090330,"reticulocyte binding protein 2 precursor (PvRBP-2), putative",0.516,FALSE
+W37,PVX_123685,"histone-lysine N- methyltransferase, H3 lysine-4 specific (SET10), putative",0.566,FALSE
+W38,PVX_125738,unspecified product,0.567,FALSE
+W39,PVX_097720,merozoite surface protein 3 (MSP3.10),0.670,TRUE
+W40,PVX_000930,"sexual stage antigen s16, putative",0.665,FALSE
+W41,PVX_094350,"hypothetical protein, conserved",0.573,FALSE
+W42,PVX_099930B,high molecular weight rhoptry protein 2 (RhopH2),0.607,FALSE
+W43,PVX_114330,Plasmodium falciparum CPW-WPC domain containing protein,0.578,FALSE
+W44,PVX_088820B,tryptophan-rich antigen (Pv-fam-a),0.663,FALSE
+W45,PVX_080665,"hypothetical protein, conserved",0.553,FALSE
+W46,PVX_092995,tryptophan-rich antigen (Pv-fam-a),0.689,FALSE
+W47,PVX_087885B,"rhoptry-associated membrane antigen, putative",0.728,TRUE
+W48,PVX_098582,reticulocyte binding protein 1b (RBP1b),0.602,FALSE
+W49,PVX_121920,reticulocyte binding protein 2a (RBP2a),0.685,FALSE
+W50,PVX_094255B,reticulocyte binding protein 2b (RBP2b),0.816,TRUE
+W51,PVX_090325,reticulocyte binding protein 2c (RBP2c non binding region),0.601,FALSE
+W52,PVX_101590,"reticulocyte-binding protein 2 (RBP2), like (RBP2-P2)",0.538,FALSE
+W53,PVX_110810A,"Duffy binding protein (DBP, region 2, Sal1 strain)",0.582,FALSE
+W54,PVX_088910,"GPI-anchored micronemal antigen, putative (GAMA)",0.552,FALSE
+W55,PVX_095055,"Rh5 interacting protein, putative (RIPR)",0.658,FALSE
+W56,PVX_090240,"cysteine-rich protective antigen, putative (CyRPA)",0.496,FALSE
+W57,AAY34130.1,"Duffy binding protein (DBP, region 2, AH strain)",0.640,FALSE
+W58,KMZ83376.1,erythrocyte binding protein II (PvEBPII),0.684,TRUE
+W59,PVX_098585,reticulocyte binding protein 1a (RBP1a),0.618,FALSE
+W60,PVX_110810B,"Duffy binding protein (DBP, region 3-5, Sal1 strain)",0.630,FALSE
